@@ -3,6 +3,29 @@
 // navodilo = ime video / PDF navodila v bucketu rbo-navodila (navodila/opisi/<ime>.mjs); v oknu "i" ikona videa.
 export const VERZIJE: { verzija: string; datum: string; spremembe: string[]; navodilo?: string }[] = [
   {
+    verzija: "12.02",
+    datum: "2026-12-04",
+    spremembe: [
+      "Prijava v dveh korakih: najprej samo e-mail in »Naprej« (preveri, ali uporabnik obstaja), nato samo geslo; e-mail je zgoraj z gumbom »Zamenjaj«. »Pozabljeno geslo« pošlje povezavo na vpisani e-mail.",
+      "Novo prijavno okno, enako v vseh Fines aplikacijah: 3D logotipi aplikacij, širok in nizek trak vseh 5 aplikacij (črta pod aplikacijo, ki je v vrtiljaku, se polni s časovnikom) in pod njim vrtiljak čez celo širino (fotografija, opis, »Odpri«; premika se samo s časovnikom in puščicama levo / desno - miška ga ne premika).",
+      "Prijavno okno se ne pomika in je večje, banner (vrtiljak) je nižji - približno tretjina zaslona, največ 300 px. Kontrolne točke in Navodila sta v traku in vrtiljaku klikljivi.",
+      "Skeniraj nalepko: stanje AI kredita je krožnica z odstotkom porabe - koliko mesečnega kredita podjetja ostane v €, koliko stane en sken in za približno koliko skenov še zadošča. Po skenu: »Ta sken je porabil 0,014 €«.",
+    ],
+  },
+  {
+    verzija: "12.01",
+    datum: "2026-12-04",
+    spremembe: [
+      "Skeniraj nalepko (Dodaj opremo) na novo: nalepko prebere Claude AI na strežniku, telefon samo fotografira (ne nalaga več 31 MB bralnika, ki je na telefonih zrušil ali zamrznil stran).",
+      "Kamera se odpre v sami strani (z okvirjem za nalepko in lučko); gumb »Galerija« izbere obstoječo fotografijo.",
+      "Prebere tudi poševne, umazane nalepke, nalepke pod folijo in nalepke drugih proizvajalcev. Naziv zapiše enako kot pri obstoječi opremi, predlaga skupino in ident.",
+      "Opozorilo, če je oprema z isto serijsko številko že vnesena (s povezavo nanjo). Slabo berljiva polja so označena rumeno (»preveri«).",
+      "Če se stran med fotografiranjem znova naloži, se vneseni podatki obrazca vrnejo.",
+      "Ob skeniranju je prikazan ostanek API kredita, po branju pa poraba (tokeni in €). Če kredita ni, sken javi »Ni na voljo API tokenov«.",
+      "Nastavitve: nov razdelek »AI poraba« - ostanek kredita, poraba v € in seznam zadnjih klicev.",
+    ],
+  },
+  {
     verzija: "11.02",
     datum: "2026-12-04",
     spremembe: [

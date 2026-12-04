@@ -25,6 +25,8 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const prijavljen = !!data?.claims;
   const naPrijavi = request.nextUrl.pathname.startsWith("/prijava");
+  // povezava »Pozabljeno geslo« (?code=...): odpre se brez prijave, po zamenjavi kode s prijavo - brez preusmeritev
+  if (request.nextUrl.pathname.startsWith("/prijava/novo-geslo")) return response;
 
   if (!prijavljen && !naPrijavi) {
     return NextResponse.redirect(new URL("/prijava", request.url));
@@ -53,5 +55,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // api/opomniki: dnevni Vercel Cron brez prijave (zaščiten s CRON_SECRET v sami poti)
-  matcher: ["/((?!api/opomniki|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ttf|txt|tar)$).*)"],
+  matcher: ["/((?!api/opomniki|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ttf|txt)$).*)"],
 };

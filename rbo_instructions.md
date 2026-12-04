@@ -3,7 +3,8 @@
 Skupna pravila so v `../FINES_Standardi/app_instructions.md` (uvoženo v `CLAUDE.md`). Tukaj so samo podatki in pravila, ki veljajo le za ta projekt.
 
 ## Prijava
-- Izjema od standarda: polje je "Uporabniško ime"; ime brez @ se dopolni v e-mail s službeno domeno.
+- Izjema od standarda: polje je "Uporabniško ime"; ime brez @ se dopolni v e-mail s službeno domeno (tudi pri preverjanju 1. koraka `fos_prijava_obstaja` in pri pozabljenem geslu).
+- Prijavno okno po standardu (`PrijavaOkvir`, ista datoteka kot v Production / WI). Pozabljeno geslo: PKCE povezava na `/prijava/novo-geslo` (izjema v `proxy.ts`); `/ni-dostopa` uporablja isti okvir (`NiDostopaOkno`).
 
 ## Ocena stanja (1-5, opis desno od lestvice)
 1 = uničeno, neuporabno, neurejeno; 2 = zelo rabljeno; 3 = vidno rabljeno; 4 = očiščeno, skoraj novo, malo rabljeno; 5 = kot novo.
@@ -42,7 +43,7 @@ Ni za prodajo rdeča, Ni urejeno za prodajo rumena, Neprodano oranžna, Prodano 
 
 ## Poskusne funkcije (odstranitev v README mape)
 - AI iskanje na domači strani (model v brskalniku): `web/src/components/ai-iskanje/`.
-- Sken serijske nalepke (OCR v brskalniku): `web/src/components/sken-nalepke/`.
+- Sken serijske nalepke: `web/src/components/sken-nalepke/` + `/api/sken-nalepke`. Kamera v strani (`getUserMedia`), branje s Claude Opus 5.5 na strežniku (`ANTHROPIC_API_KEY`), na telefonu brez modela (prejšnji OCR v brskalniku je zrušil stran). Vpis samo v prazna polja, opozorilo na dvojnik serijske, osnutek obrazca v `sessionStorage` (samo med fotografiranjem). Poraba po standardu "AI / API klici": dnevnik v FIN:OS `fos_ai_poraba`, ob skenu krožnica kredita `AiKreditStanje` (% porabe, ostanek €, cena skena, za koliko skenov še zadošča), Nastavitve → "4. AI poraba".
 
 ## Navodila za uporabnike (po standardu)
 - Opisi v `navodila/opisi/` (zdaj: `posoja-rezervacija` za 8.01 / 8.02, `ai-iskanje` za 11.01 - brez testne opreme), generator `navodila/generator.mjs`. Testna oprema "FBM 40 - primer" se doda v bazo in po posnetku skrije.

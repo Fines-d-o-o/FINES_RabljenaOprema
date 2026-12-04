@@ -206,7 +206,7 @@ export function OpremaObrazec({
             </Field>
           </div>
         </div>
-        {novo && <SkenNalepke skupine={sifranti.skupina} />}
+        {novo && <SkenNalepke />}
         </div>
       </Section>
 

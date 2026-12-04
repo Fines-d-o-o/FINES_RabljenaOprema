@@ -1,4 +1,6 @@
 import { AppShell } from "@/components/AppShell";
+import { AiPorabaPregled } from "@/components/ai-poraba/AiPorabaPregled";
+import { naloziAiDnevnik, naloziAiStanje } from "@/lib/aiPorabaStreznik";
 import { ErrorText } from "@/components/ui";
 import { naloziNastavitve, naloziProdajalce } from "@/lib/opomniki";
 import { createClient } from "@/lib/supabase/server";
@@ -7,7 +9,7 @@ import { NastavitveObrazec, type PoslanOpomnik } from "./NastavitveObrazec";
 
 export default async function NastavitvePage() {
   const supabase = await createClient();
-  const [samoOgled, prodajalci, nastavitve, opomniki] = await Promise.all([
+  const [samoOgled, prodajalci, nastavitve, opomniki, ai, aiDnevnik] = await Promise.all([
     jeSamoOgled(supabase),
     naloziProdajalce(supabase),
     naloziNastavitve(supabase),
@@ -16,6 +18,8 @@ export default async function NastavitvePage() {
       .select("id, vrsta, id_oprema, rok, prejemniki, testni, poslano, poslal, napaka")
       .order("poslano", { ascending: false })
       .limit(20),
+    naloziAiStanje(supabase),
+    naloziAiDnevnik(supabase, 50),
   ]);
 
   // nazivi opreme za seznam poslanih opomnikov
@@ -32,7 +36,7 @@ export default async function NastavitvePage() {
   return (
     <AppShell
       title="Nastavitve"
-      subtitle="Prodajalci, e-maili in opomniki o poteku posoje in rezervacije"
+      subtitle="Prodajalci, e-maili, opomniki o poteku posoje in rezervacije, poraba AI"
       back="/"
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-4">
@@ -52,6 +56,16 @@ export default async function NastavitvePage() {
             cron: !!process.env.CRON_SECRET && !!process.env.SUPABASE_SERVICE_ROLE_KEY,
           }}
         />
+        {/* AI poraba (stanje kredita, uporabniki v dnevniku) samo za urejevalce, ne za »samo ogled« */}
+        {!samoOgled && (
+        <AiPorabaPregled
+          naslov="4. AI poraba (Claude API)"
+          stanje={ai.stanje}
+          napaka={ai.napaka}
+          dnevnik={aiDnevnik}
+          nastavljeno={!!process.env.ANTHROPIC_API_KEY}
+        />
+        )}
       </div>
     </AppShell>
   );
