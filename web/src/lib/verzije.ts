@@ -3,6 +3,13 @@
 // navodilo = ime video / PDF navodila v bucketu rbo-navodila (navodila/opisi/<ime>.mjs); v oknu "i" ikona videa.
 export const VERZIJE: { verzija: string; datum: string; spremembe: string[]; navodilo?: string }[] = [
   {
+    verzija: "11.02",
+    datum: "2026-12-04",
+    spremembe: [
+      "Dostop najprej preveri FinOS: kdor v FinOS nima vklopljene aplikacije Rabljena oprema (zaposleni → Dostopi ali servisni račun), po prijavi vidi samo okno »Ni dostopa do aplikacije« z Izhodom - brez seznama in strani, ne glede na vlogo v aplikaciji. Enako v bazi (FinOS migracija 036).",
+    ],
+  },
+  {
     verzija: "11.01",
     datum: "2026-11-25",
     navodilo: "ai-iskanje",

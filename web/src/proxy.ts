@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/config";
 
 // Osveži Supabase sejo na vsaki zahtevi in neprijavljene uporabnike preusmeri na /prijava.
+// Prijavljen uporabnik brez aplikacije v FinOS (zaposleni -> Dostopi ali servisni račun; napaka = brez dostopa)
+// vidi samo /ni-dostopa, ne glede na vlogo v aplikaciji.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -29,6 +31,22 @@ export async function proxy(request: NextRequest) {
   }
   if (prijavljen && naPrijavi) {
     return NextResponse.redirect(new URL("/", request.url));
+  }
+  if (prijavljen) {
+    const naNiDostopa = request.nextUrl.pathname.startsWith("/ni-dostopa");
+    const { data: ima, error } = await supabase.rpc("fos_ima_aplikacijo", { p_koda: "rbo" });
+    const dovoljeno = !error && ima === true;
+    if (!dovoljeno && !naNiDostopa) {
+      if (request.nextUrl.pathname.startsWith("/api/")) {
+        return NextResponse.json({ napaka: "Ni dostopa do aplikacije Rabljena oprema." }, { status: 403 });
+      }
+      const url = new URL("/ni-dostopa", request.url);
+      if (error) url.searchParams.set("napaka", error.message);
+      return NextResponse.redirect(url);
+    }
+    if (dovoljeno && naNiDostopa) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
   }
   return response;
 }
