@@ -3,7 +3,7 @@
 Skupna pravila so v `../FINES_Standardi/app_instructions.md` (uvoženo v `CLAUDE.md`). Tukaj so samo podatki in pravila, ki veljajo le za ta projekt.
 
 ## Prijava
-- Izjema od standarda: polje je "Uporabniško ime"; ime brez @ se dopolni v e-mail s službeno domeno (tudi pri preverjanju 1. koraka `fos_prijava_obstaja` in pri pozabljenem geslu).
+- Izjema od standarda: polje je "E-mail ali uporabniško ime"; ime brez @ se dopolni v e-mail s službeno domeno (tudi pri preverjanju 1. koraka `fos_prijava_obstaja` in pri pozabljenem geslu).
 - Prijavno okno po standardu (`PrijavaOkvir`, ista datoteka kot v Production / WI). Pozabljeno geslo: PKCE povezava na `/prijava/novo-geslo` (izjema v `proxy.ts`); `/ni-dostopa` uporablja isti okvir (`NiDostopaOkno`).
 
 ## Ocena stanja (1-5, opis desno od lestvice)

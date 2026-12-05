@@ -110,7 +110,7 @@ export default function PrijavaPage() {
   return (
     <PrijavaOkvir aplikacija="rbo" verzija={verzija} naslov="Prijava" onSubmit={naprej}>
       <PrijavaPolje
-        oznaka="Uporabniško ime"
+        oznaka="E-mail ali uporabniško ime"
         autoComplete="username"
         autoCapitalize="none"
         autoFocus
